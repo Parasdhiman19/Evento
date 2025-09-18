@@ -1,0 +1,27 @@
+@keyframes animation1 {
+  0% {
+    width: 100px;
+    height: 100px;
+    top: 100px;
+    left: 100px;
+  }
+  50% {
+    width: 100px;
+    height: 100px;
+    top: 120px;
+    left: 120px;
+  }
+
+  100% {
+    width: 100px;
+    height: 100px;
+    top: 100px;
+    left: 100px;
+  }
+}
+
+#boxy {
+  animation: animation1 2s ease-in-out infinite alternate;
+  background-color: gray;
+  border-radius: 100%;
+}

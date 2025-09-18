@@ -1,0 +1,76 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Evento</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/dist/base.css' %}" />
+  </head>
+
+  <body
+    class="bg-black text-white font-serif leading-normal tracking-normal flex h-screen max-h-screen w-full"
+  >
+    <!-- side-bar -->
+    <div
+      id="side_bar"
+      class="w-60 min-w-40 max-w-80 border-r-2 border-gray-300 flex flex-col relative"
+    >
+      <!-- logo -->
+      <div
+        class="uppercase text-2xl flex items-center justify-center h-16 border-b-2 border-gray-300 font-bold"
+      >
+        Evento
+      </div>
+      <!-- links -->
+      <div class="flex-1 flex justify-center py-20">
+        <div class="items-start flex flex-col gap-4 uppercase">
+          <a href="/home/" data-link>Home</a>
+          <a href="/create" data-link>Create Event</a>
+          <a href="/feed" data-link>Feed</a>
+          <a href="/message">Messages</a>
+          <a href="/shorts" data-link>Shorts</a>
+          <a href="/wallet" data-link>Wallet</a>
+          <a href="/settings" data-link>Settings</a>
+        </div>
+      </div>
+    </div>
+    <!-- left area that includes the nav and content box -->
+    <div class="flex-1 flex flex-col">
+      <nav class="w-full h-16 flex border-b-2 border-gray-300">
+        <div class="w-4/5 flex items-center px-10 pl-20">
+          <div class="flex items-center justify-center gap-10">
+            <a href="#">My list</a>
+            <a href="#">Upcoming</a>
+            <a href="#">Near me</a>
+          </div>
+          <div class="flex-1 flex items-center justify-end">
+            <input
+              type="text"
+              class="bg-white text-black px-5 py-1 w-90 rounded-full"
+              placeholder="Search here"
+            />
+          </div>
+        </div>
+        <div class="flex-1 flex items-center justify-end px-8">
+          <!-- profile -->
+
+          <a
+            href="{%url 'profile'%}"
+            class="text-black h-10 w-10 bg-white rounded-full inline-flex justify-center items-center"
+            >P
+          </a>
+        </div>
+      </nav>
+
+      <div
+        id="box"
+        class="flex items-center justify-center text-4xl uppercase flex-1 bg-black"
+      ></div>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>

@@ -11,6 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,6 +30,10 @@ TAILWIND_APP_NAME = 'theme'
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+
+
+#default model settings 
+AUTH_USER_MODEL = "core.User"
 
 
 # Quick-start development settings - unsuitable for production
@@ -137,3 +144,27 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Settings for the email otp verifiaction 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+
+
+# setting for authentication and location of authorised and unauthorised users
+LOGIN_URL = '/login/'
+
+
+# default auth model
+AUTH_USER_MODEL = 'core.User'
+
+
+# Authentication methods 
+AUTHENTICATION_BACKENDS = [
+    'core.backends.EmailBackend',  # my custom email backend
+    'django.contrib.auth.backends.ModelBackend',  # fallback to default backend
+]

@@ -1,0 +1,156 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>signup-page</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{%static 'css/dist/signupStyle.css'%}" />
+  </head>
+  <body
+    class="bg-white w-full h-auto flex justify-end md:items-center text-black"
+  >
+    <!-- contianer -->
+    <div class="bg-black absolute hidden lg:block" id="boxy"></div>
+
+    <div class="flex-1 bg-black/20 backdrop-blur-lg h-screen"></div>
+    <!-- signup container -->
+    <div
+      class="max-w-md w-full flex flex-col p-5 md:px-10 py-20 bg-gray-100 pt-20 h-screen shadow-2xl"
+    >
+      <h1 class="text-left text-3xl font-bold pb-16">SIGNUP</h1>
+      <form id="signup_form" class="flex w-full h-auto flex-col gap-4 mb-4">
+        {% csrf_token %}
+
+        <input
+          email="text"
+          placeholder="Enter email here"
+          name="email"
+          id="email"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+
+        <button
+          id="verify_btn"
+          type="button"
+          class="bg-black text-white hover:bg-gray-900 transition w-full py-2 uppercase font-bold hover:cursor-pointer"
+        >
+          verify
+        </button>
+
+        <input
+          type="text"
+          placeholder="Enter otp here"
+          name="otp"
+          id="otp"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+
+        <input
+          type="text"
+          placeholder="Enter username here"
+          name="username"
+          id="username"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+
+        <input
+          type="password"
+          placeholder="Enter password here"
+          name="password"
+          id="password"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+
+        <input
+          type="password"
+          placeholder="Enter confirm password here"
+          name="password2"
+          id="password2"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+
+        <button
+          type="submit"
+          class="bg-black text-white hover:bg-gray-900 transition w-full py-2 uppercase font-bold hover:cursor-pointer mt-10"
+          id="signup_button"
+        >
+          signup
+        </button>
+      </form>
+      <a
+        href="{%url 'login'%}"
+        class="text-center text-gray-900 hover:underline"
+        >Already have account? Login</a
+      >
+    </div>
+
+    <script>
+      const sumbit_btn = document.getElementById("signup_button");
+      const verify_btn = document.getElementById("verify_btn");
+
+      // otp request fetching and response
+
+      document
+        .getElementById("verify_btn")
+        .addEventListener("click", Otpsender);
+      async function Otpsender(e) {
+        e.preventDefault();
+        verify_btn.disabled = true;
+        let email = document.getElementById("email").value;
+        let response = await fetch("/Email_verification/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{csrf_token}}",
+          },
+          body: JSON.stringify({
+            email: email,
+          }),
+        });
+        let data = await response.json();
+        if (response.ok) {
+          verify_btn.disabled = false;
+        } else {
+          verify_btn.disabled = false;
+        }
+      }
+
+      // Signup request fetching and response
+      document
+        .getElementById("signup_form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          sumbit_btn.disabled = true;
+          let email = document.getElementById("email").value;
+          let otp = document.getElementById("otp").value;
+          let username = document.getElementById("username").value;
+          let password = document.getElementById("password").value;
+          let password2 = document.getElementById("password2").value;
+
+          let response = await fetch("/signup/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": "{{csrf_token}}",
+            },
+            body: JSON.stringify({
+              email: email,
+              otp: otp,
+              username: username,
+              password: password,
+              password2: password2,
+            }),
+          });
+          if (!response.ok) {
+            sumbit_btn.disabled = false;
+          } else {
+            sumbit_btn.disabled = false;
+            window.location.href = "/home";
+          }
+        });
+    </script>
+    <script src="{% static 'js/animations.js' %}"></script>
+  </body>
+</html>

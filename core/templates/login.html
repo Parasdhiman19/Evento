@@ -1,0 +1,85 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login-Page</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{%static 'css/dist/loginStyle.css'%}" />
+  </head>
+  <body
+    class="bg-gray-100 w-full h-screen flex justify-end md:items-center text-black"
+  >
+    <!-- contianer -->
+    <div class="flex-1 bg-black/20 backdrop-blur-lg h-full"></div>
+    <div
+      class="max-w-md w-full flex flex-col p-5 md:px-10 shadow-lg py-20 bg-gray-100 h-full pt-20"
+    >
+      <h1 class="text-left text-3xl font-bold pb-16">Login</h1>
+      <form id="login_form" class="flex w-full h-auto flex-col gap-6 mb-4">
+        {% csrf_token %}
+        <input
+          type="text"
+          name="email"
+          id="email"
+          placeholder="Email"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Password"
+          class="md:w-10/12 w-full border-b px-4 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+        />
+        <button
+          id="login_btn"
+          type="submit"
+          class="bg-black text-white hover:bg-gray-900 transition w-full py-2 uppercase font-bold hover:cursor-pointer mt-10"
+        >
+          Sign in
+        </button>
+        <div id="error-message" class="hidden text-red-600 text-sm text-center">
+          "Invalid credentials!"
+        </div>
+      </form>
+      <a
+        href="{%url 'signup'%}"
+        class="text-center text-gray-900 hover:underline"
+        >Forgotten account? Sign up for Evento</a
+      >
+      <div></div>
+    </div>
+    <script>
+      const login_btn = document.getElementById("login_btn");
+      document
+        .getElementById("login_form")
+        .addEventListener("submit", async function (e) {
+          login_btn.disabled = true;
+          e.preventDefault();
+          let email = document.getElementById("email").value;
+          let password = document.getElementById("password").value;
+          let response = await fetch("/login/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": "{{ csrf_token }}",
+            },
+            body: JSON.stringify({
+              email: email,
+              password: password,
+            }),
+          });
+          data = await response.json();
+          if (response.ok) {
+            login_btn.disabled = false;
+            window.location.href = "/home/";
+          } else {
+            login_btn.disabled = true;
+            document.getElementById("error-message").classList.remove("hidden");
+          }
+        });
+    </script>
+  </body>
+</html>
