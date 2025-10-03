@@ -89,4 +89,14 @@ def create_event(req):
 # Profile view 
 def profile(req):
   if req.method == "GET":
-    return render(req , "profile.html")
+    name = req.user.username
+    print(req)
+    return render(req , "profile.html" , {"name" : name})
+  
+
+def main(req):
+  page_name = req.GET.get('name')
+  print(page_name)
+  if page_name in ['main', 'about', 'create']:
+    return render(req , f'{page_name}.html')
+  

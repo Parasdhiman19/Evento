@@ -29,6 +29,21 @@ document.addEventListener("mouseup", function () {
 });
 
 // single page work
+
+const routes = {
+  "/create": "/page/?name=create",
+  "/home/": "/page/?name=main",
+  
+};
+
+// function for laoding html code from the html files
+function loadHtml(file) {
+  return fetch(file).then((res) => {
+    if (!res.ok) throw new Error("failed to load file : " + file);
+    return res.text();
+  });
+}
+
 document.addEventListener("click", function (e) {
   let target = e.target.matches("[data-link]");
   if (target) {
@@ -41,15 +56,27 @@ document.addEventListener("click", function (e) {
 });
 
 function navigate(path) {
+  const container = document.getElementById("box");
+  const file = routes[path];
+  // console.log(routes[path]);
+  if (!file) {
+    container.innerHTML = `<h1>404 - Page not found </h1> ${path}`;
+    return;
+  }
   window.history.pushState({}, "", window.location.origin + path);
-  document.getElementById("box").innerHTML = routes[path];
+  loadHtml(file)
+    .then((html) => {
+      // console.log(html);
+      container.innerHTML = html;
+    })
+    .catch((err) => {
+      // console.log(err);
+
+      container.innerHTML = "<h1>Error loading page</h1>";
+    });
 }
 
-const routes = {
-  "/create": "<h1>this is create</h1>",
-  "/home/": "<h1>this is home</h1>",
-};
-
 navigate(window.location.pathname);
+// console.log(window.location.pathname);
 
 // using loadhtml function to load html file that have the code for diffrent pages and making route for acccesing these pages
